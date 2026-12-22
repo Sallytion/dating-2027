@@ -131,13 +131,17 @@ export function inferProfile(answers) {
   return { weights, items, top };
 }
 
+// Only questions about specific things (films, shows, artists, dishes) make good suggestions.
+const SUGGEST_FROM = ['movies', 'shows', 'superhero_followup', 'scifi_followup', 'anime_followup', 'music', 'signature_dish', 'dish_out'];
+
 /** Things to suggest from a profile, e.g. liked Avengers -> try Superman. */
 export function suggestionsFor(profile, limit = 4) {
   const picked = new Set(profile.items);
   const out = [];
-  for (const [qid, q] of Object.entries(QUESTIONS)) {
+  for (const qid of SUGGEST_FROM) {
+    const q = QUESTIONS[qid];
     for (const opt of q.options) {
-      if (picked.has(`${qid}:${opt.id}`) || qid === 'worlds') continue;
+      if (picked.has(`${qid}:${opt.id}`)) continue;
       let score = 0;
       for (const [tag, w] of Object.entries(opt.tags)) score += (profile.weights[tag] || 0) * w;
       if (score > 0) out.push({ label: opt.label, score });

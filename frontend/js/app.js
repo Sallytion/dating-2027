@@ -85,7 +85,7 @@ backBtn.addEventListener('click', () => {
 function showMap() {
   S.screen = 'map'; drawMeter();
   const prof = inferProfile(S.answers);
-  const bars = prof.top.slice(0, 8).map((t, i) => `<div><span class="mute">${esc(t.label)}</span><span style="width:${Math.round(t.w * 100)}%;animation-delay:${i * 70}ms"></span></div>`).join('');
+  const bars = prof.top.slice(0, 8).map((t, i) => `<div><span class="lab">${esc(t.label)}</span><span class="wbar" style="width:${Math.max(4, Math.round(t.w * 100))}%;animation-delay:${i * 70}ms"></span></div>`).join('');
   stage.innerHTML = `<h2>Here is your map.</h2><p class="hint">${S.order.length} answers turned into ${Object.keys(prof.weights).length} interests.</p>
     <div class="map"><div class="panel"><h3>What you love most</h3><div class="weights">${bars}</div></div>
     <div class="panel"><h3>You might also like</h3><div class="chips" style="margin-top:0">${S.tryNext.map((t) => `<span class="chip">${esc(t)}</span>`).join('') || '<span class="mute">Nothing yet</span>'}</div></div></div>`;

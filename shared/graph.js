@@ -257,6 +257,12 @@ export const QUESTIONS = {
       { id: 'metallica', label: 'Metallica', tags: { rock: 1 } },
       { id: 'zakir', label: 'Zakir Hussain', tags: { classical: 1 } },
       { id: 'martin', label: 'Martin Garrix', tags: { edm: 1 } },
+      { id: 'ap_dhillon', label: 'AP Dhillon', tags: { pop: 0.6, hiphop: 0.5, party: 0.3 } },
+      { id: 'anuv', label: 'Anuv Jain', tags: { indie: 0.9, romance: 0.4 } },
+      { id: 'rahman', label: 'A. R. Rahman', tags: { music_filmi: 0.8, classical: 0.5 } },
+      { id: 'diljit', label: 'Diljit Dosanjh', tags: { pop: 0.5, live_music: 0.6, party: 0.4 } },
+      { id: 'billie', label: 'Billie Eilish', tags: { pop: 0.8, night_owl: 0.3 } },
+      { id: 'weeknd', label: 'The Weeknd', tags: { pop: 0.7, night_owl: 0.4 } },
     ],
   },
 

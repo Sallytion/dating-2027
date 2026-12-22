@@ -2,7 +2,7 @@
 // your server; without one it runs the same engine in the browser against
 // sample adults, so the public demo works with no backend.
 import { API_BASE } from './config.js';
-import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, runMatching, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance } from '../shared/engine.js';
+import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, canMatch, compatibility, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance } from '../shared/engine.js';
 
 // ?demo on the address runs the in-browser preview even when a server is set.
 const forceDemo = new URLSearchParams(location.search).has('demo');
@@ -34,15 +34,22 @@ export async function join(form) {
   return { id: 'you', token: 'demo', top: inferProfile(form.answers).top.map((t) => t.label), form };
 }
 
-// Demo only: run match day right away against the sample adults.
+// Demo only: find your best match among the sample adults right away.
+// (The real match day pairs everyone at once on the server.)
 export async function demoMatch(form) {
   const people = await (await fetch(new URL('../demo/people.json', import.meta.url))).json();
-  const all = [...people, { ...form, id: 'you', blocked: [] }].map((p) => ({ ...p, profile: inferProfile(p.answers) }));
-  const { pairs } = runMatching(all, new Date(), { minScore: 0, under18Enabled: false });
-  const pair = pairs.find((p) => p.a === 'you' || p.b === 'you');
-  if (!pair) return null;
-  const other = all.find((p) => p.id === (pair.a === 'you' ? pair.b : pair.a));
-  return { name: other.name, age: ageOn(other.dob, new Date()), distance: roughDistance(kmBetween(form.city, other.city)), score: pair.score, why: pair.why, seed: other.id };
+  const you = { ...form, id: 'you', blocked: [], profile: inferProfile(form.answers) };
+  const on = new Date();
+  let best = null;
+  for (const p of people) {
+    const other = { ...p, profile: inferProfile(p.answers) };
+    if (!canMatch(you, other, on, { under18Enabled: false })) continue;
+    const c = compatibility(you.profile, other.profile);
+    if (!best || c.score > best.c.score) best = { other, c };
+  }
+  if (!best) return null;
+  const o = best.other;
+  return { name: o.name, age: ageOn(o.dob, on), distance: roughDistance(kmBetween(form.city, o.city)), score: best.c.score, why: best.c.why, seed: o.id };
 }
 
 export async function me(token) { return api('/api/me', null, token); }
