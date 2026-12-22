@@ -1,19 +1,23 @@
 [
  {
+  "at": "Dec 22, 20:45 IST",
+  "what": "Checked every page at phone and desktop widths and fixed the layout: progress bar, logo heart, bottom bar, interest bars, buttons, design pages"
+ },
+ {
   "at": "Dec 22, 20:35 IST",
   "what": "Ten questions for everyone, 18 films plus a shows question, new follow-ups for love stories and anime, and 7 shared questions like first date, pets and what makes you laugh"
  },
  {
-  "at": "Dec 22, 18:25 IST",
-  "what": "Sign-up now asks for your city or area and how far is fine (nearby, a few hours away, or long distance). Nobody sees anyone's city; adults see a rough distance, under-18s see none"
- },
- {
-  "at": "Dec 22, 18:15 IST",
+  "at": "Dec 22, 18:45 IST",
   "what": "Backend live on sallytion-01; the GitHub Pages site now talks to it"
  },
  {
   "at": "Dec 22, 18:30 IST",
   "what": "Full site in Orbit: landing with the 3D constellation and a few red heart points, branching questions with live interest chips, your map, sign-up with age-gap sliders, and a match reveal with Winkfold avatars, say hello, block and report"
+ },
+ {
+  "at": "Dec 22, 18:25 IST",
+  "what": "Sign-up now asks for your city or area and how far is fine (nearby, a few hours away, or long distance). Nobody sees anyone's city; adults see a rough distance, under-18s see none"
  },
  {
   "at": "Dec 22, 18:10 IST",

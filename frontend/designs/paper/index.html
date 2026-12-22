@@ -122,7 +122,9 @@ d.innerHTML=dishes.map((x,i)=>`<button class="dish" type="button" data-i="${i}">
 d.addEventListener('click',e=>{const b=e.target.closest('.dish');if(!b)return;d.querySelectorAll('.dish').forEach(o=>o.classList.toggle('sel',o===b));rd.innerHTML='We now know: <b>'+['Cooks at home','Homebody evenings',...dishes[b.dataset.i][2]].join('</b>, <b>')+'</b>.';window.__snap&&window.__snap()});
 
 const host=document.getElementById('rings');
-if(window.THREE){
+const hasGL=(()=>{try{return !!document.createElement('canvas').getContext('webgl')}catch(e){return false}})();
+if(!window.THREE||!hasGL)document.getElementById('rings').style.display='none';
+if(window.THREE&&hasGL){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
 const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=8;

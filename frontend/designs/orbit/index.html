@@ -111,7 +111,9 @@ vs.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;vs
 
 // three.js constellation
 const host=document.getElementById('scene');
-if(window.THREE){
+const hasGL=(()=>{try{return !!document.createElement('canvas').getContext('webgl')}catch(e){return false}})();
+if(!window.THREE||!hasGL)document.getElementById('scene').style.display='none';
+if(window.THREE&&hasGL){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
 const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=9;

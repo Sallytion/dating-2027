@@ -161,7 +161,8 @@ function cosine(a, b) {
 
 /** 0..100 score plus the shared things that explain it. */
 export function compatibility(pa, pb) {
-  const base = cosine(pa.weights, pb.weights);
+  // square root spreads the scores out so 0.36 cosine reads as 60% in sync
+  const base = Math.sqrt(cosine(pa.weights, pb.weights));
   const sharedItems = pa.items.filter((i) => pb.items.includes(i) && !i.startsWith('worlds:'));
   const bonus = Math.min(0.15, sharedItems.length * 0.04);
   const score = Math.round(Math.min(1, base + bonus) * 100);
@@ -222,7 +223,7 @@ function seeks(p, other) {
  * Returns { pairs: [{a, b, score, why, pool}], unmatched: [ids] }.
  */
 export function runMatching(people, on = new Date(), opts = {}) {
-  const minScore = opts.minScore ?? 35;
+  const minScore = opts.minScore ?? 50;
   const byPool = { [POOLS.UNDER_18]: [], [POOLS.ADULT]: [] };
   for (const p of people) {
     const pool = poolFor(ageOn(p.dob, on));

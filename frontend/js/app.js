@@ -69,6 +69,7 @@ nextBtn.addEventListener('click', () => {
   if (S.screen === 'q') { S.answers[S.q.id] = [...S.picked]; if (!S.order.includes(S.q.id)) S.order.push(S.q.id); S.q = null; load(); }
   else if (S.screen === 'map') showForm();
   else if (S.screen === 'form') submit();
+  else if (S.screen === 'done') close();
 });
 backBtn.addEventListener('click', () => {
   if (S.screen === 'form') return showMap();
@@ -177,7 +178,7 @@ function showWaiting(f) {
 
 function showMatch(m, f, demo) {
   S.screen = 'done';
-  nextBtn.disabled = true; nextBtn.textContent = 'Done'; backBtn.disabled = true; count.textContent = '';
+  nextBtn.disabled = false; nextBtn.textContent = 'Done'; backBtn.disabled = true; count.textContent = '';
   if (!m) { stage.innerHTML = `<h2>No match this round.</h2><p class="hint">Nobody fit both your settings and theirs this time. A wider age gap or "Anyone" gives you more chances next round.</p>`; return; }
   const adult = Number.isFinite(f.age) ? f.age >= 18 : poolFor(ageOn(f.dob, new Date())) === POOLS.ADULT;
   stage.innerHTML = `${demo ? '<span class="demo-tag">Preview: match day ran now against 24 sample people</span>' : ''}

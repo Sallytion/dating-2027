@@ -6,6 +6,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.02em}
 a{color:var(--ink)}
+a.btn{text-decoration:none}
 button{font:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .mute{color:var(--mute)}

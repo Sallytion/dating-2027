@@ -45,9 +45,9 @@ section{padding:88px 0}
 .artists .pill{animation:none;cursor:pointer;font-size:17px;padding:12px 20px}
 .artists .pill.sel{background:var(--r);border-color:var(--r);color:var(--k)}
 .match{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.ticket{background:var(--w);border:3px solid var(--k);padding:32px;box-shadow:10px 10px 0 var(--k)}
+.ticket{background:var(--w);border:3px solid var(--k);padding:32px;box-shadow:10px 10px 0 var(--k);margin-right:10px}
 .faces{display:flex;gap:14px;align-items:center;margin-bottom:22px}
-.faces winkfold-avatar{display:block;width:104px;height:104px}
+.faces winkfold-avatar{display:block;width:104px;height:104px;flex:none}
 .plus{font:900 48px Archivo}
 .pct{font:900 96px Archivo;line-height:.9;letter-spacing:-.04em}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -105,7 +105,9 @@ const ar=document.getElementById('artists');ar.innerHTML=art.map((a,i)=>`<button
 ar.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;b.classList.toggle('sel');extra.clear();ar.querySelectorAll('.pill.sel').forEach(p=>art[p.dataset.i][1].forEach(t=>extra.add(t)));paint()});
 
 const host=document.getElementById('shapes');
-if(window.THREE){
+const hasGL=(()=>{try{return !!document.createElement('canvas').getContext('webgl')}catch(e){return false}})();
+if(!window.THREE||!hasGL)document.getElementById('shapes').style.display='none';
+if(window.THREE&&hasGL){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
 const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=11;
