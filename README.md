@@ -8,4 +8,26 @@ Status: being built. The frontend deploys to GitHub Pages from `frontend/`; the 
 - Minimum age 16, no maximum. Each person sets the age gap they are fine with.
 - Under-18s and adults are two separate pools. An under-18 is only ever matched with, or shown, other under-18s, and the reverse. This is enforced on the server.
 
+- Under-18 profiles never store or show a city or contact details, have no photos, and can't swap contacts. Everyone can block and report.
+- The rules live in `shared/engine.js` (`canMatch`, `runMatching`) and are checked again whenever a match is shown. `npm test` covers them, including a fuzz test over thousands of random people.
+
+## Before opening the under-18 pool
+The server keeps under-18 sign-ups switched off (`UNDER18_POOL` unset) until these are decided:
+- **Parental consent:** India's DPDP Act 2023 requires verifiable consent from a parent or guardian before processing data of anyone under 18.
+- **Age verification:** a typed date of birth is easy to fake, and an adult who lies their way into the under-18 pool is the main risk. Plan a real check before launch.
+- Legal advice on running a matchmaking service that includes minors.
+
+## Layout
+- `shared/graph.js`: the interest graph (questions, options, tags, follow-ups)
+- `shared/engine.js`: question flow, interest inference, compatibility and one-time matching
+- `server/`: the API (`docs/server.md` explains running it on Ubuntu)
+- `frontend/`: the static site for GitHub Pages
+- `frontend/designs/`: the three design directions
+
+## How the questions branch
+Each option carries weighted tags and can unlock follow-up questions. Picking "Movies" asks which films; picking Avengers asks "Superman, The Dark Knight or Spider-Verse?". Picking "Food" asks where you are on a Friday night, and "cooking" then asks what you cook to impress. Tags flow up a hierarchy (Superman lifts superheroes, which lifts action and comics), so about seven taps produce a profile of 30 to 60 weighted interests.
+
+## How matching works
+Match day pairs everyone once. Inside each pool, every allowed pair is scored (cosine similarity of the interest profiles, plus a bonus for the exact same picks), then the best pairs are taken greedily so each person gets at most one match, with the shared interests shown as the reason.
+
 The public Pages site only ever shows sample data.

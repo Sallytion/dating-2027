@@ -1,0 +1,11 @@
+{
+  "name": "dating-2027",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test server/test/*.test.js",
+    "demo-data": "node server/tools/demo-data.js"
+  }
+}
