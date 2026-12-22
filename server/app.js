@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import {
   nextQuestion, validateAnswers, inferProfile, suggestionsFor, compatibility,
-  canMatch, runMatching, ageOn, poolFor, POOLS, MIN_AGE,
+  canMatch, runMatching, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance, DISTANCE_PREFS,
 } from '../shared/engine.js';
 import { Store } from './store.js';
 
@@ -64,13 +64,14 @@ export function createApp(config) {
     return timingSafeEqual(Buffer.from(t), Buffer.from(cfg.adminToken));
   };
 
-  const publicView = (p, on) => {
+  // What one person may see of another. Nobody's city is ever shown.
+  // Adults see a rounded distance; under-18s see no location at all.
+  const publicView = (p, on, viewer) => {
     const age = ageOn(p.dob, on);
-    const pool = poolFor(age);
+    const adults = viewer && poolFor(age) === POOLS.ADULT && poolFor(ageOn(viewer.dob, on)) === POOLS.ADULT;
     return {
       id: p.id, name: p.name, age, avatarSeed: p.avatarSeed,
-      // under-18 profiles never carry city or contact details
-      city: pool === POOLS.ADULT ? p.city : undefined,
+      distance: adults ? roughDistance(kmBetween(p.city, viewer.city)) : undefined,
       top: p.profile.top.slice(0, 6).map((t) => t.label),
     };
   };
@@ -106,6 +107,9 @@ export function createApp(config) {
       const younger = Math.max(0, Math.min(60, Math.floor(+b.gap?.younger)));
       const older = Math.max(0, Math.min(60, Math.floor(+b.gap?.older)));
       if (!Number.isFinite(younger) || !Number.isFinite(older)) return [400, { error: 'Set the age gap you are fine with.' }];
+      const city = clean(b.city, 60);
+      if (!city) return [400, { error: 'Add your city or area.' }];
+      if (!Object.hasOwn(DISTANCE_PREFS, b.distance)) return [400, { error: 'Pick nearby or long distance.' }];
       const problems = validateAnswers(b.answers);
       if (problems.length) return [400, { error: 'answers', problems }];
       const token = randomBytes(24).toString('base64url');
@@ -114,8 +118,9 @@ export function createApp(config) {
         tokenHash: hash(token),
         name, dob: b.dob, gender: b.gender, lookingFor,
         gap: { younger, older },
-        // never store location or contact details for under-18s
-        city: pool === POOLS.ADULT ? clean(b.city, 60) : undefined,
+        // city or area only (no address, no GPS), used for distance and never shown
+        city, distance: b.distance,
+        // never store contact details for under-18s
         contact: pool === POOLS.ADULT ? clean(b.contact, 120) : undefined,
         answers: b.answers,
         profile: inferProfile(b.answers),
@@ -130,7 +135,7 @@ export function createApp(config) {
     'GET /api/me': async (req) => {
       const p = me(req); if (!p) return [401, { error: 'Sign in again.' }];
       const on = cfg.now();
-      const out = { you: publicView(p, on), matchDay: store.matchRun()?.at || null, match: null };
+      const out = { you: { ...publicView(p, on), city: p.city, distancePref: p.distance }, matchDay: store.matchRun()?.at || null, match: null };
       const pair = store.pairFor(p.id);
       if (pair) {
         const other = store.person(pair.a === p.id ? pair.b : pair.a);
@@ -138,7 +143,7 @@ export function createApp(config) {
         if (other && canMatch(p, other, on, cfg)) {
           const pool = poolFor(ageOn(p.dob, on));
           const both = p.hello && other.hello && pool === POOLS.ADULT;
-          out.match = { ...publicView(other, on), score: pair.score, why: pair.why, youSaidHello: !!p.hello, contact: both ? other.contact || null : null, canShareContact: pool === POOLS.ADULT };
+          out.match = { ...publicView(other, on, p), score: pair.score, why: pair.why, youSaidHello: !!p.hello, contact: both ? other.contact || null : null, canShareContact: pool === POOLS.ADULT };
         }
       }
       return [200, out];

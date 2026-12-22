@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ageOn, poolFor, POOLS, nextQuestion, validateAnswers, inferProfile, canMatch, runMatching, suggestionsFor } from '../../shared/engine.js';
+import { kmBetween, roughDistance, ageOn, poolFor, POOLS, nextQuestion, validateAnswers, inferProfile, canMatch, runMatching, suggestionsFor } from '../../shared/engine.js';
 import { rng, randomPerson } from '../tools/random-people.js';
 
 const ON = new Date(Date.UTC(2027, 1, 14));
@@ -22,7 +22,7 @@ test('pools: under 16 is nobody, 16-17 under-18, 18+ adult', () => {
   assert.equal(poolFor(90), POOLS.ADULT);
 });
 
-const base = (id, dob, extra = {}) => ({ id, dob, gender: 'woman', lookingFor: ['anyone'], gap: { younger: 60, older: 60 }, blocked: [], ...extra });
+const base = (id, dob, extra = {}) => ({ id, dob, city: 'Jaipur', distance: 'anywhere', gender: 'woman', lookingFor: ['anyone'], gap: { younger: 60, older: 60 }, blocked: [], ...extra });
 
 test('a 17-year-old and an 18-year-old can never match, whatever their settings', () => {
   const a = base('a', '2009-06-01'); // 17
@@ -103,4 +103,23 @@ test('fuzz: 40 random crowds never produce a pair across the 18 line', () => {
     }
     assert.ok(pairs.length > 0, 'crowd produced matches');
   }
+});
+
+test('distance: both people\'s choices must fit, unknown places only match "anywhere" or the same name', () => {
+  assert.ok(kmBetween('Jaipur', 'Kota') > 150 && kmBetween('Jaipur', 'Kota') < 250);
+  assert.equal(kmBetween('bangalore', 'Bengaluru'), 0);
+  assert.equal(kmBetween('Tinytown', 'Tinytown'), 0);
+  assert.equal(kmBetween('Tinytown', 'Jaipur'), null);
+  const near = base('a', '1995-01-01', { distance: 'nearby' });
+  assert.equal(canMatch(near, base('b', '1996-01-01', { city: 'Jaipur' }), ON), true);
+  assert.equal(canMatch(near, base('c', '1996-01-01', { city: 'Kota' }), ON), false);
+  assert.equal(canMatch(base('d', '1995-01-01', { distance: 'region' }), base('e', '1996-01-01', { city: 'Kota' }), ON), true);
+  assert.equal(canMatch(base('f', '1995-01-01', { distance: 'region' }), base('g', '1996-01-01', { city: 'Chennai' }), ON), false);
+  assert.equal(canMatch(near, base('h', '1996-01-01', { city: 'Tinytown' }), ON), false);
+  assert.equal(canMatch(base('i', '1995-01-01'), base('j', '1996-01-01', { city: 'Tinytown' }), ON), true);
+});
+
+test('rough distance never names a place', () => {
+  for (const km of [0, 12, 80, 240, 950, 2100]) assert.match(roughDistance(km), /^(Same city|Under 100 km away|About \d+ km away|Long distance)$/);
+  assert.equal(roughDistance(null), null);
 });

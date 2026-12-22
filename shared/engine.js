@@ -3,6 +3,9 @@
 // run exactly the same logic.
 
 import { TAGS, QUESTIONS, FIRST_QUESTION, LAST_QUESTION } from './graph.js';
+import { kmBetween, distanceOk, roughDistance, DISTANCE_PREFS, knownPlace } from './places.js';
+
+export { kmBetween, roughDistance, DISTANCE_PREFS, knownPlace };
 
 export { TAGS, QUESTIONS };
 
@@ -175,6 +178,7 @@ export function compatibility(pa, pb) {
  *  - same pool: under-18s only with under-18s, adults only with adults
  *  - each one's age-gap setting allows the other (and never across the pool line)
  *  - each one's "looking for" allows the other's gender
+ *  - the distance between their cities suits both people's distance choice
  *  - neither has blocked or reported the other
  */
 export function canMatch(a, b, on = new Date(), opts = {}) {
@@ -186,6 +190,8 @@ export function canMatch(a, b, on = new Date(), opts = {}) {
   if (poolA === POOLS.UNDER_18 && opts.under18Enabled === false) return false;
   if (!gapOk(a, ageA, ageB) || !gapOk(b, ageB, ageA)) return false;
   if (!seeks(a, b) || !seeks(b, a)) return false;
+  const km = kmBetween(a.city, b.city);
+  if (!distanceOk(a.distance, km) || !distanceOk(b.distance, km)) return false;
   if (a.blocked?.includes(b.id) || b.blocked?.includes(a.id)) return false;
   return true;
 }

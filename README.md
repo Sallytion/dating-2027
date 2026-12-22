@@ -8,7 +8,8 @@ Status: being built. The frontend deploys to GitHub Pages from `frontend/`; the 
 - Minimum age 16, no maximum. Each person sets the age gap they are fine with.
 - Under-18s and adults are two separate pools. An under-18 is only ever matched with, or shown, other under-18s, and the reverse. This is enforced on the server.
 
-- Under-18 profiles never store or show a city or contact details, have no photos, and can't swap contacts. Everyone can block and report.
+- Location: people give a city or area only (never an address or GPS), and choose Nearby (about 60 km), A few hours away (about 400 km) or Long distance. Nobody's city is ever shown. Adults see a rounded distance such as "Same city"; under-18s see no location or distance at all.
+- Under-18 profiles never store contact details, have no photos, and can't swap contacts. Everyone can block and report.
 - The rules live in `shared/engine.js` (`canMatch`, `runMatching`) and are checked again whenever a match is shown. `npm test` covers them, including a fuzz test over thousands of random people.
 
 ## Before opening the under-18 pool

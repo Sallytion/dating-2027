@@ -63,7 +63,7 @@ It runs once. Send `{"force":true}` to run it again.
 | Method | Path | What it does |
 | --- | --- | --- |
 | POST | /api/flow | Next question for the answers so far, or the finished profile |
-| POST | /api/join | Sign up (name, dob, gender, lookingFor, gap, answers; adults may add city and contact) |
+| POST | /api/join | Sign up (name, dob, gender, lookingFor, gap, city, distance: nearby, region or anywhere, answers; adults may add a contact) |
 | GET | /api/me | Your profile and, after match day, your match |
 | POST | /api/hello | Adults only: agree to swap contact details with your match |
 | POST | /api/block, /api/report | Block or report someone (report also blocks) |

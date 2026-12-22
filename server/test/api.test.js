@@ -13,7 +13,7 @@ const call = async (method, path, body, token) => {
   const r = await fetch(base + path, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined });
   return { status: r.status, body: await r.json().catch(() => null) };
 };
-const join = (name, dob, extra = {}) => call('POST', '/api/join', { name, dob, gender: 'woman', lookingFor: ['anyone'], gap: { younger: 50, older: 50 }, city: 'Jaipur', contact: '@insta', answers: answers(), ...extra });
+const join = (name, dob, extra = {}) => call('POST', '/api/join', { name, dob, gender: 'woman', lookingFor: ['anyone'], gap: { younger: 50, older: 50 }, city: 'Jaipur', distance: 'anywhere', contact: '@insta', answers: answers(), ...extra });
 
 before(async () => {
   app = createApp({ store: new Store(null), adminToken: ADMIN, under18Enabled: true, now: () => ON });
@@ -28,12 +28,15 @@ test('under 16 is refused', async () => {
   assert.equal(r.status, 403);
 });
 
-test('under-18 sign-ups never store city or contact', async () => {
+test('under-18 sign-ups never store contact details', async () => {
   const r = await join('Teen', '2010-03-01');
   assert.equal(r.status, 201);
-  const p = app.store.person(r.body.id);
-  assert.equal(p.city, undefined);
-  assert.equal(p.contact, undefined);
+  assert.equal(app.store.person(r.body.id).contact, undefined);
+});
+
+test('sign-up needs a city and a distance choice', async () => {
+  assert.equal((await join('NoCity', '1995-01-01', { city: '' })).status, 400);
+  assert.equal((await join('NoPref', '1995-01-01', { distance: 'moon' })).status, 400);
 });
 
 test('match day keeps pools apart and only adults can share contact', async () => {
@@ -51,9 +54,11 @@ test('match day keeps pools apart and only adults can share contact', async () =
   for (const pr of app.store.matchRun().pairs) assert.equal(ages[pr.a], ages[pr.b]);
 
   const teenMe = await call('GET', '/api/me', null, t1.body.token);
+  assert.ok(app.store.matchRun().pairs.some((pr) => pr.pool === 'under18'), 'teens matched with each other');
   if (teenMe.body.match) {
     assert.equal(teenMe.body.match.contact, null);
     assert.equal(teenMe.body.match.city, undefined);
+    assert.equal(teenMe.body.match.distance, undefined);
     assert.equal(teenMe.body.match.canShareContact, false);
   }
   assert.equal((await call('POST', '/api/hello', {}, t1.body.token)).status, 403);
@@ -62,6 +67,9 @@ test('match day keeps pools apart and only adults can share contact', async () =
   await call('POST', '/api/hello', {}, a2.body.token);
   const adultMe = await call('GET', '/api/me', null, a1.body.token);
   assert.equal(adultMe.body.match.name, 'Adult B');
+  assert.equal(adultMe.body.match.city, undefined, 'no city shown to a match');
+  assert.equal(adultMe.body.match.distance, 'Same city');
+  assert.ok(!JSON.stringify(adultMe.body.match).includes('Jaipur'));
   assert.equal(adultMe.body.match.contact, '@insta');
 });
 

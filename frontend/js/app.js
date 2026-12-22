@@ -1,5 +1,6 @@
 import * as client from './client.js';
-import { inferProfile, ageOn, poolFor, POOLS, MIN_AGE } from '../shared/engine.js';
+import { inferProfile, ageOn, poolFor, POOLS, MIN_AGE, DISTANCE_PREFS } from '../shared/engine.js';
+import { PLACES } from '../shared/places.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -94,7 +95,7 @@ function showMap() {
 
 function showForm() {
   S.screen = 'form';
-  const f = S.form || store.get('form') || { name: '', dob: '', gender: '', lookingFor: [], younger: 3, older: 3, city: '', contact: '' };
+  const f = S.form || store.get('form') || { name: '', dob: '', gender: '', lookingFor: [], younger: 3, older: 3, city: '', distance: '', contact: '' };
   S.form = f;
   stage.innerHTML = `<h2>A little about you.</h2><p class="hint">Only your first name and age are shown to your match.</p>
   <form class="form" id="f" novalidate>
@@ -105,9 +106,11 @@ function showForm() {
     <div class="field full gap"><span class="label">Age gap you're fine with</span><div class="read" id="gapRead"></div>
       <label for="younger">Up to <b id="yv"></b> years younger</label><input type="range" id="younger" min="0" max="20" value="${f.younger}">
       <label for="older">Up to <b id="ov"></b> years older</label><input type="range" id="older" min="0" max="25" value="${f.older}"></div>
-    <div class="field adult-only"><label for="city">City (optional)</label><input type="text" id="city" maxlength="60" autocomplete="address-level2" value="${esc(f.city)}"></div>
+    <div class="field full loc"><label for="city">Your city or area</label><input type="text" id="city" maxlength="60" list="places" autocomplete="off" placeholder="For example, Jaipur" value="${esc(f.city)}"><datalist id="places">${Object.keys(PLACES).map((c) => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+      <p class="safe"><svg class="lock" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg><span id="safeText"></span></p></div>
+    <div class="field full"><span class="label" id="dl">How far is fine?</span><div class="seg" id="distance" role="group" aria-labelledby="dl">${Object.entries(DISTANCE_PREFS).map(([v, d]) => `<button type="button" data-v="${v}" aria-pressed="${f.distance === v}">${esc(d.label)}</button>`).join('')}</div></div>
     <div class="field adult-only"><label for="contact">Instagram or email (optional)</label><input type="text" id="contact" maxlength="120" value="${esc(f.contact)}"><span class="note">Shared only if you and your match both say hello.</span></div>
-    <p class="note full" id="teenNote" hidden>You'll only ever be matched with other 16 and 17 year olds, and your profile won't show a city or contact details.</p>
+    <p class="note full" id="teenNote" hidden>You'll only ever be matched with other 16 and 17 year olds. Your match won't see any location, distance or contact details.</p>
     <p class="error full" id="err" role="alert"></p>
   </form>`;
   const seg = (id, multi) => $(id).addEventListener('click', (e) => {
@@ -117,7 +120,7 @@ function showForm() {
     else { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $(id).querySelector('[data-v=anyone]').setAttribute('aria-pressed', 'false'); }
     sync();
   });
-  seg('gender', false); seg('looking', true);
+  seg('gender', false); seg('looking', true); seg('distance', false);
   $('f').addEventListener('input', sync);
   sync();
   nextBtn.disabled = false; nextBtn.textContent = 'Find my match'; backBtn.disabled = false; count.textContent = '';
@@ -125,7 +128,7 @@ function showForm() {
 
 function readForm() {
   const pressed = (id) => [...$(id).querySelectorAll('[aria-pressed=true]')].map((b) => b.dataset.v);
-  return { name: $('name').value.trim(), dob: $('dob').value, gender: pressed('gender')[0] || '', lookingFor: pressed('looking'), younger: +$('younger').value, older: +$('older').value, city: $('city').value.trim(), contact: $('contact').value.trim() };
+  return { name: $('name').value.trim(), dob: $('dob').value, gender: pressed('gender')[0] || '', lookingFor: pressed('looking'), younger: +$('younger').value, older: +$('older').value, city: $('city').value.trim(), distance: pressed('distance')[0] || '', contact: $('contact').value.trim() };
 }
 
 function sync() {
@@ -136,6 +139,9 @@ function sync() {
   const teen = pool === POOLS.UNDER_18;
   document.querySelectorAll('.adult-only').forEach((el) => { el.hidden = teen; });
   $('teenNote').hidden = !teen;
+  $('safeText').textContent = teen
+    ? 'Only your city or area, never your address or GPS. Nobody sees it. We use it only to find people at the distance you pick, and your match sees no location or distance at all.'
+    : 'Only your city or area, never your address or GPS. Nobody sees it. Your match sees only a rough distance, like "Same city" or "About 300 km away".';
   if (Number.isFinite(age) && age >= MIN_AGE) {
     let lo = age - f.younger, hi = age + f.older;
     if (teen) { lo = Math.max(16, lo); hi = Math.min(17, hi); } else lo = Math.max(18, lo);
@@ -150,8 +156,10 @@ async function submit() {
   if (!f.dob) return (err.textContent = 'Add your date of birth.');
   if (!f.gender) return (err.textContent = 'Pick how you describe yourself.');
   if (!f.lookingFor.length) return (err.textContent = 'Pick who you would like to meet.');
+  if (!f.city) return (err.textContent = 'Add your city or area.');
+  if (!f.distance) return (err.textContent = 'Pick how far is fine.');
   const teen = poolFor(ageOn(f.dob, new Date())) === POOLS.UNDER_18;
-  const body = { name: f.name, dob: f.dob, gender: f.gender, lookingFor: f.lookingFor, gap: { younger: f.younger, older: f.older }, answers: S.answers, ...(teen ? {} : { city: f.city, contact: f.contact }) };
+  const body = { name: f.name, dob: f.dob, gender: f.gender, lookingFor: f.lookingFor, gap: { younger: f.younger, older: f.older }, city: f.city, distance: f.distance, answers: S.answers, ...(teen ? {} : { contact: f.contact }) };
   nextBtn.disabled = true;
   try {
     const res = await client.join(body);
@@ -173,7 +181,7 @@ function showMatch(m, f, demo) {
   if (!m) { stage.innerHTML = `<h2>No match this round.</h2><p class="hint">Nobody fit both your settings and theirs this time. A wider age gap or "Anyone" gives you more chances next round.</p>`; return; }
   const adult = Number.isFinite(f.age) ? f.age >= 18 : poolFor(ageOn(f.dob, new Date())) === POOLS.ADULT;
   stage.innerHTML = `${demo ? '<span class="demo-tag">Preview: match day ran now against 24 sample people</span>' : ''}
-  <div class="match"><div><h2>It's ${esc(m.name)}.</h2><p class="hint" style="font-size:18px">${esc(m.name)}, ${esc(m.age)}${m.city ? ', ' + esc(m.city) : ''}. Here is what you share.</p></div>
+  <div class="match"><div><h2>It's ${esc(m.name)}.</h2><p class="hint" style="font-size:18px">${esc(m.name)}, ${esc(m.age)}${m.distance ? ', ' + esc(m.distance.toLowerCase()) : ''}. Here is what you share.</p></div>
   <div class="mcard">
     <div class="pair"><winkfold-avatar name="${esc(f.name)}" variant="blocks" shape="circle" size="84" colors="#26282b,#4d6bff,#f2f1ed" interactive title="You"></winkfold-avatar><div class="link">${heart}</div><winkfold-avatar name="${esc(m.seed || m.name)}" variant="blocks" shape="circle" size="84" colors="#4d6bff,#ff4d5e,#f2f1ed" interactive title="${esc(m.name)}"></winkfold-avatar></div>
     <div class="note">You and ${esc(m.name)}</div><div class="score">${esc(m.score)}% in sync</div>

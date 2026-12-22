@@ -8,7 +8,7 @@ const on = new Date();
 const r = rng(2027);
 const people = NAMES.map((name, i) => {
   const p = randomPerson(i, r, on, [19, 38]);
-  return { id: 'demo' + i, name, dob: p.dob, gender: p.gender, lookingFor: ['anyone'], gap: { younger: 10, older: 10 }, city: CITIES[i % CITIES.length], answers: p.answers, blocked: [] };
+  return { id: 'demo' + i, name, dob: p.dob, gender: p.gender, lookingFor: ['anyone'], gap: { younger: 10, older: 10 }, city: CITIES[i % CITIES.length], distance: 'anywhere', answers: p.answers, blocked: [] };
 });
 const out = new URL('../../frontend/demo/people.json', import.meta.url).pathname;
 mkdirSync(new URL('../../frontend/demo/', import.meta.url).pathname, { recursive: true });

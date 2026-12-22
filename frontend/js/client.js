@@ -2,7 +2,7 @@
 // your server; without one it runs the same engine in the browser against
 // sample adults, so the public demo works with no backend.
 import { API_BASE } from './config.js';
-import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, runMatching, ageOn, poolFor, POOLS, MIN_AGE } from '../shared/engine.js';
+import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, runMatching, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance } from '../shared/engine.js';
 
 const live = !!API_BASE;
 export const mode = live ? 'live' : 'demo';
@@ -40,7 +40,7 @@ export async function demoMatch(form) {
   const pair = pairs.find((p) => p.a === 'you' || p.b === 'you');
   if (!pair) return null;
   const other = all.find((p) => p.id === (pair.a === 'you' ? pair.b : pair.a));
-  return { name: other.name, age: ageOn(other.dob, new Date()), city: other.city, score: pair.score, why: pair.why, seed: other.id };
+  return { name: other.name, age: ageOn(other.dob, new Date()), distance: roughDistance(kmBetween(form.city, other.city)), score: pair.score, why: pair.why, seed: other.id };
 }
 
 export async function me(token) { return api('/api/me', null, token); }

@@ -106,3 +106,5 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:14px;font:16px Inter;margin:12px 0}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-bottom:32px}#scene{height:380px;order:-1}.steps,.safety,.map,.match{grid-template-columns:1fr}nav .links{display:none}.form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cupid{display:none}}
+.safe{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.safe .lock{width:18px;height:18px;flex:none;color:var(--acc);margin-top:2px}

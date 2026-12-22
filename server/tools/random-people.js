@@ -23,6 +23,8 @@ export function dobForAge(age, on, r) {
 }
 
 const GENDERS = ['woman', 'man', 'nonbinary'];
+const CITIES = ['Jaipur', 'Kota', 'Mumbai', 'Delhi', 'Bengaluru', 'Pune', 'Somewhere small'];
+const DIST = ['nearby', 'region', 'anywhere', 'anywhere'];
 export function randomPerson(i, r, on, ageRange = [16, 70]) {
   const age = ageRange[0] + Math.floor(r() * (ageRange[1] - ageRange[0] + 1));
   const answers = randomAnswers(r);
@@ -30,6 +32,7 @@ export function randomPerson(i, r, on, ageRange = [16, 70]) {
   const lf = r() < 0.3 ? ['anyone'] : [GENDERS[Math.floor(r() * 3)]];
   return {
     id: 'p' + i, name: 'Person ' + i, dob: dobForAge(age, on, r), gender, lookingFor: lf,
+    city: CITIES[Math.floor(r() * CITIES.length)], distance: DIST[Math.floor(r() * DIST.length)],
     gap: { younger: Math.floor(r() * 30), older: Math.floor(r() * 30) },
     answers, profile: inferProfile(answers), blocked: [],
   };
