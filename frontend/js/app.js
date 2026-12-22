@@ -1,6 +1,6 @@
-import * as client from './client.js';
-import { inferProfile, ageOn, poolFor, POOLS, MIN_AGE, DISTANCE_PREFS, TOTAL_QUESTIONS } from '../shared/engine.js';
-import { PLACES } from '../shared/places.js';
+import * as client from './client.js?v=dev';
+import { inferProfile, ageOn, poolFor, POOLS, MIN_AGE, DISTANCE_PREFS, TOTAL_QUESTIONS } from '../shared/engine.js?v=dev';
+import { PLACES } from '../shared/places.js?v=dev';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

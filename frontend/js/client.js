@@ -1,8 +1,8 @@
 // The site's data layer. With an API address set in config.js it talks to
 // your server; without one it runs the same engine in the browser against
 // sample adults, so the public demo works with no backend.
-import { API_BASE } from './config.js';
-import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, canMatch, compatibility, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance } from '../shared/engine.js';
+import { API_BASE } from './config.js?v=dev';
+import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, canMatch, compatibility, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance } from '../shared/engine.js?v=dev';
 
 // ?demo on the address runs the in-browser preview even when a server is set.
 const forceDemo = new URLSearchParams(location.search).has('demo');

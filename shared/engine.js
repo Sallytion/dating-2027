@@ -2,8 +2,8 @@
 // Pure JavaScript with no dependencies, so the server and the browser demo
 // run exactly the same logic.
 
-import { TAGS, QUESTIONS, FIRST_QUESTION, LAST_QUESTION, CORE_QUESTIONS, TOTAL_QUESTIONS } from './graph.js';
-import { kmBetween, distanceOk, roughDistance, DISTANCE_PREFS, knownPlace } from './places.js';
+import { TAGS, QUESTIONS, FIRST_QUESTION, LAST_QUESTION, CORE_QUESTIONS, TOTAL_QUESTIONS } from './graph.js?v=dev';
+import { kmBetween, distanceOk, roughDistance, DISTANCE_PREFS, knownPlace } from './places.js?v=dev';
 
 export { kmBetween, roughDistance, DISTANCE_PREFS, knownPlace };
 

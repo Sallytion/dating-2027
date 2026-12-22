@@ -28,6 +28,9 @@ jobs:
           cp -r frontend/. _site/
           cp -r shared _site/shared
           touch _site/.nojekyll
+          # stamp this commit on every file reference so browsers never mix old and new files
+          v="${GITHUB_SHA::7}"
+          grep -rl 'v=dev' _site | xargs sed -i "s/v=dev/v=$v/g"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
