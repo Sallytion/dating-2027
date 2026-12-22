@@ -204,3 +204,4 @@ if (client.mode === 'live' && store.get('token')) {
     else stage.innerHTML = '<h2>Match day has run.</h2><p class="hint">No match this round. Nobody fit both your settings and theirs.</p>';
   }).catch(() => {});
 }
+if (client.mode === 'live') document.getElementById('foot').textContent = 'Dating 2027. One match day, for everyone at once.';
