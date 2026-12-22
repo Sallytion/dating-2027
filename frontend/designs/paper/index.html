@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dating 2027, direction B: Paper</title>
+<meta name="claude:search" content="Design direction B for the Dating 2027 matchmaking site. A white editorial page like a modern magazine, with large serif headlines, two interlocking 3D rings drawn in ink lines, a cooking question that branches to a favourite dish, and a match card with stamp-style avatars. Black ink with one cobalt accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#5e5e5a;--line:#e4e3de;--soft:#f4f3ef;--acc:#2433ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+em{font-style:italic;color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--ink)}
+.logo{font-family:"Instrument Serif";font-size:28px}
+nav .links{display:flex;gap:28px;font-size:15px}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 15px Inter;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding:56px 0 40px;align-items:center}
+.hero h1{font-size:clamp(52px,8vw,112px);letter-spacing:-.02em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}}
+.hero p{font-size:19px;color:var(--mute);max-width:28em;margin:28px 0}
+#rings{height:480px}
+.marquee{border-block:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0}
+.marquee div{display:inline-block;animation:slide 40s linear infinite;font-family:"Instrument Serif";font-size:30px}
+.marquee b{font-weight:400;color:var(--acc);margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.q{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.q .side{font-size:14px;color:var(--mute);border-top:1px solid var(--ink);padding-top:14px}
+.q h2{font-size:clamp(38px,5vw,64px);margin-bottom:32px}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:22px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:400 30px "Instrument Serif";text-align:left;cursor:pointer;transition:padding .3s,color .3s}
+.opt small{font:400 14px Inter;color:var(--mute)}
+.opt:hover{padding-left:18px}
+.opt.sel{color:var(--acc);padding-left:18px}
+.opt.sel small{color:var(--acc)}
+.branch{margin-top:56px;display:none}
+.branch.show{display:block;animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dish{aspect-ratio:1;border:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;justify-content:space-between;padding:16px;font:400 24px "Instrument Serif";cursor:pointer;text-align:left;color:var(--ink);transition:background .25s,color .25s}
+.dish svg{width:44px;height:44px}
+.dish.sel,.dish:hover{background:var(--ink);color:#fff}
+.read{margin-top:28px;font-size:15px;color:var(--mute);min-height:24px}
+.read b{color:var(--ink);font-weight:600}
+.match{background:var(--soft);border-top:1px solid var(--ink)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.mcard{background:#fff;border:1px solid var(--ink);padding:36px}
+.faces{display:flex;align-items:center;gap:0;margin-bottom:28px}
+.faces winkfold-avatar{display:block;width:96px;height:96px}
+.faces winkfold-avatar+winkfold-avatar{margin-left:-14px}
+.big{font-family:"Instrument Serif";font-size:56px;line-height:1}
+.rows{margin-top:24px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows span:last-child{color:var(--mute)}
+footer{padding:32px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--ink)}
+@media(max-width:860px){.hero,.q,.mgrid{grid-template-columns:1fr}#rings{height:320px;order:-1}nav .links{display:none}.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Dating 2027</div><div class="links"><span>The idea</span><span>Safety</span><span>Match day</span></div><button class="btn line" type="button">Sign in</button></nav>
+<div class="hero">
+<div>
+<h1><span><i>Fewer questions.</i></span><span><i>Better ones.</i></span><span><i><em>One</em> match.</i></span></h1>
+<p>We ask what you love, then follow the thread. Say you cook, and we ask what you cook. By the end we know you well enough to make one introduction that counts.</p>
+<button class="btn" type="button" onclick="document.getElementById('q').scrollIntoView({behavior:'smooth'})">Begin</button>
+</div>
+<div id="rings" aria-hidden="true"></div>
+</div>
+</div>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="q"><div class="wrap q">
+<div class="side">Question three of seven. Every answer opens the next question, so no two people see the same set.</div>
+<div>
+<h2>Friday night food. Where are you?</h2>
+<div class="list" id="mode"></div>
+<div class="branch" id="branch">
+<h2 style="font-size:clamp(32px,4vw,48px)">What do you cook when you want to <em>impress</em> someone?</h2>
+<div class="dishes" id="dishes"></div>
+<div class="read" id="read" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section class="match"><div class="wrap mgrid">
+<div><h2 style="font-size:clamp(38px,5vw,64px)">On match day, one letter arrives.</h2><p style="font-size:19px;color:var(--mute);max-width:26em">Matching runs once, on our own server, across everyone who joined. You read why it is them, then you both decide whether to say hello.</p></div>
+<div class="mcard">
+<div class="faces"><winkfold-avatar name="Yash" variant="stamps" size="96" colors="#111111,#2433ff,#f4f3ef" interactive title="You"></winkfold-avatar><winkfold-avatar name="Kabir" variant="stamps" size="96" colors="#2433ff,#111111,#f4f3ef" interactive title="Kabir"></winkfold-avatar></div>
+<div class="big">You and Kabir</div>
+<div class="rows"><div><span>Both cook to impress</span><span>Biryani, ramen</span></div><div><span>Same escape</span><span>Mountains</span></div><div><span>Same rhythm</span><span>Early birds</span></div><div><span>In sync</span><span>89%</span></div></div>
+</div>
+</div></section>
+
+<div class="wrap"><footer>Design direction B, Paper. Sample content.</footer></div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@winkfold/avatars@2.5.0/dist/web/register.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const words=["Biryani","Interstellar","Prateek Kuhad","Road trips","Board games","Chaat","Cricket","Poetry","Spirited Away","Mountains","Coffee","Night owls"];
+document.getElementById('mq').innerHTML=[...words,...words].map(w=>`${w}<b>/</b>`).join('');
+const modes=[["In my kitchen, cooking","then: what do you cook?",true],["Out, trying a new place","then: what could you eat every week?"],["Couch, ordering in","then: what could you eat every week?"]];
+const m=document.getElementById('mode'),br=document.getElementById('branch');
+m.innerHTML=modes.map((x,i)=>`<button class="opt" type="button" data-i="${i}">${x[0]}<small>${x[1]}</small></button>`).join('');
+m.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;m.querySelectorAll('.opt').forEach(o=>{o.classList.toggle('sel',o===b);o.setAttribute('aria-pressed',o===b)});br.classList.toggle('show',!!modes[b.dataset.i][2]);if(modes[b.dataset.i][2])br.scrollIntoView({behavior:'smooth',block:'nearest'})});
+const ic={bowl:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 22h32a16 16 0 0 1-32 0Z"/><path d="M16 16c0-3 3-3 3-6M24 16c0-3 3-3 3-6"/></svg>',leaf:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="22" cy="24" rx="16" ry="6"/><path d="M8 24c4-8 24-8 28 0"/></svg>',cake:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="20" width="28" height="16"/><path d="M8 27h28M22 20v-6M22 10v1"/></svg>'};
+const dishes=[["Biryani","bowl",["North Indian","Spicy","Patient cook"]],["Dosa & chutney","leaf",["South Indian"]],["Fresh pasta","leaf",["Italian","Hands-on"]],["Ramen","bowl",["East Asian","Japan"]],["Cake from scratch","cake",["Baking","Sweet tooth"]],["A healthy bowl","bowl",["Healthy eating","Fitness"]]];
+const d=document.getElementById('dishes'),rd=document.getElementById('read');
+d.innerHTML=dishes.map((x,i)=>`<button class="dish" type="button" data-i="${i}">${ic[x[1]]}<span>${x[0]}</span></button>`).join('');
+d.addEventListener('click',e=>{const b=e.target.closest('.dish');if(!b)return;d.querySelectorAll('.dish').forEach(o=>o.classList.toggle('sel',o===b));rd.innerHTML='We now know: <b>'+['Cooks at home','Homebody evenings',...dishes[b.dataset.i][2]].join('</b>, <b>')+'</b>.';window.__snap&&window.__snap()});
+
+const host=document.getElementById('rings');
+if(window.THREE){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=8;
+const mk=c=>new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.TorusGeometry(1.5,.32,14,64)),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.9}));
+const a=mk(0x111111),b=mk(0x2433ff);a.position.x=-.8;b.position.x=.8;b.rotation.y=Math.PI/2;s.add(a,b);
+let snap=0;window.__snap=()=>{snap=1};
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(size).observe(host);size();
+let t0=0;const tick=t=>{const k=t*.0004;a.rotation.x=k;a.rotation.y=k*.6;b.rotation.x=-k*.8;b.rotation.z=k*.5+Math.PI/2;const sep=.8-snap*.35;a.position.x+=(-sep-a.position.x)*.05;b.position.x+=(sep-b.position.x)*.05;snap*=.985;r.render(s,cam);if(!reduce)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>

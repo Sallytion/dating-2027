@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dating 2027, direction A: Orbit</title>
+<meta name="claude:search" content="Design direction A for the Dating 2027 matchmaking site. A dark graphite page where a slowly turning 3D constellation of interest points links up as you answer, with a short interactive question flow and a match card. Clean sans type, one electric blue accent, no gradients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101112;--card:#1a1b1d;--line:#2c2e31;--ink:#f2f1ed;--mute:#a3a29c;--acc:#4d6bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;margin:0}
+a{color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo b{color:var(--acc)}
+nav .links{display:flex;gap:28px;color:var(--mute);font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;min-height:620px}
+.hero h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.03em}
+.hero p{color:var(--mute);font-size:18px;max-width:30em;margin:22px 0 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:600 16px Inter;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#scene{width:100%;height:600px;position:relative}
+#scene canvas{display:block}
+.tagfloat{position:absolute;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;pointer-events:none;white-space:nowrap;animation:fade 6s ease-in-out infinite}
+@keyframes fade{0%,100%{opacity:.2}50%{opacity:1}}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.step-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.step-head h2{font-size:clamp(32px,4vw,48px);max-width:16em}
+.meter{display:flex;gap:6px}.meter i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .4s}.meter i.on{background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.opt{position:relative;text-align:left;min-height:120px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 17px "Space Grotesk";cursor:pointer;transition:border-color .25s,transform .25s;overflow:hidden}
+.opt small{display:block;color:var(--mute);font:400 13px Inter;margin-top:6px}
+.opt:hover{transform:translateY(-3px)}
+.opt.sel{border-color:var(--acc)}
+.opt.sel::after{content:"";position:absolute;right:16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--acc);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.inferred{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;min-height:36px}
+.chip{font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--acc);color:var(--ink);animation:rise .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.follow{margin-top:40px;display:none}
+.follow.show{display:block;animation:rise .5s both}
+.follow h3{font-size:28px;margin-bottom:18px}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px}
+.pair{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.av{width:72px;height:72px;display:block;flex:none}
+.link{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.link::after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:draw 2.4s ease-in-out infinite}
+@keyframes draw{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+.score{font:500 64px "Space Grotesk";letter-spacing:-.03em}
+.why{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.why span{font-size:14px;padding:6px 12px;border-radius:999px;background:#26282b}
+footer{padding:40px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-bottom:24px}#scene{height:380px;order:-1}.match{grid-template-columns:1fr}nav .links{display:none}.vs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Dating<b>/</b>2027</div><div class="links"><span>How it works</span><span>Safety</span><span>Match day</span></div><button class="btn ghost" type="button">Sign in</button></nav>
+<div class="hero">
+<div>
+<h1>Seven taps. One person who actually gets you.</h1>
+<p>Answer a few quick questions. We follow each answer to the next one, map what you love, and on match day you get one match, not a feed.</p>
+<button class="btn" type="button" onclick="document.getElementById('try').scrollIntoView({behavior:'smooth'})">Start your map</button>
+</div>
+<div id="scene" aria-hidden="true"></div>
+</div>
+</div>
+
+<section id="try"><div class="wrap">
+<div class="step-head"><h2>Which of these would you rewatch tonight?</h2><div class="meter" aria-label="Question 2 of 7"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="grid" id="movies"></div>
+<div class="inferred" id="inf" aria-live="polite"></div>
+<div class="follow" id="follow"><h3>Superheroes it is. Which one are you watching next?</h3><div class="vs" id="vs"></div></div>
+</div></section>
+
+<section><div class="wrap match">
+<div><h2 style="font-size:clamp(32px,4vw,48px)">Match day. Everyone gets their one.</h2><p style="color:var(--mute);font-size:18px;max-width:28em">Matching runs once, on our own server, across everyone who joined. You see why you matched, and you both choose whether to say hello.</p></div>
+<div class="card">
+<div class="pair"><winkfold-avatar class="av" name="Yash" variant="blocks" shape="circle" size="72" colors="#26282b,#4d6bff,#f2f1ed" interactive title="You"></winkfold-avatar><div class="link"></div><winkfold-avatar class="av" name="Aanya" variant="blocks" shape="circle" size="72" colors="#4d6bff,#f2f1ed,#26282b" interactive title="Aanya"></winkfold-avatar></div>
+<div class="note">You and Aanya</div>
+<div class="score">92% in sync</div>
+<div class="why"><span>Superheroes</span><span>Street food</span><span>Mountains</span><span>Night owls</span></div>
+</div>
+</div></section>
+
+<div class="wrap"><footer>Design direction A, Orbit. Sample content.</footer></div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@winkfold/avatars@2.5.0/dist/web/register.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const movies=[["Avengers: Endgame","Superheroes"],["Interstellar","Space, big feelings"],["Dilwale Dulhania Le Jayenge","Classic romance"],["Spirited Away","Anime"],["Knives Out","Mystery"],["Money Heist","Heists"],["3 Idiots","Comedy"],["The Lord of the Rings","Fantasy"]];
+const infer={"Avengers: Endgame":["Superheroes","Action","Comics"],"Interstellar":["Space","Sci-fi","Deep talks"],"Dilwale Dulhania Le Jayenge":["Bollywood","Romance"],"Spirited Away":["Anime","Japan","Wholesome"],"Knives Out":["Mystery","Puzzles"],"Money Heist":["Heists","Crime"],"3 Idiots":["Comedy","Bollywood"],"The Lord of the Rings":["Fantasy","Books"]};
+const g=document.getElementById('movies'),inf=document.getElementById('inf'),fol=document.getElementById('follow');
+g.innerHTML=movies.map(([t,s],i)=>`<button class="opt" type="button" data-i="${i}">${t}<small>${s}</small></button>`).join('');
+const sel=new Set();
+const draw=()=>{const tags=[...new Set([...sel].flatMap(t=>infer[t]))];inf.innerHTML=tags.map((t,i)=>`<span class="chip" style="animation-delay:${i*60}ms">${t}</span>`).join('');fol.classList.toggle('show',sel.has("Avengers: Endgame"));window.__pulse&&window.__pulse(sel.size)};
+g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const t=movies[b.dataset.i][0];if(sel.has(t))sel.delete(t);else if(sel.size<3)sel.add(t);else return;b.classList.toggle('sel',sel.has(t));b.setAttribute('aria-pressed',sel.has(t));draw()});
+const vs=document.getElementById('vs');vs.innerHTML=[["Superman","Hope, big-hearted"],["The Dark Knight","Darker, crime"],["Spider-Verse","Animated, artsy"]].map(([t,s])=>`<button class="opt" type="button">${t}<small>${s}</small></button>`).join('');
+vs.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;vs.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b))});
+
+// three.js constellation
+const host=document.getElementById('scene');
+if(window.THREE){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=9;
+const grp=new THREE.Group();s.add(grp);
+const N=140,pts=[];for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,rad=2.6+Math.random()*1.2;pts.push(new THREE.Vector3(Math.sqrt(1-u*u)*Math.cos(th)*rad,u*rad*.8,Math.sqrt(1-u*u)*Math.sin(th)*rad))}
+const pg=new THREE.BufferGeometry().setFromPoints(pts);
+const dots=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf2f1ed,size:.06}));grp.add(dots);
+const lp=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(pts[i].distanceTo(pts[j])<1.05)lp.push(pts[i],pts[j]);
+const lines=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp),new THREE.LineBasicMaterial({color:0x4d6bff,transparent:true,opacity:.35}));grp.add(lines);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),new THREE.MeshBasicMaterial({color:0x4d6bff,wireframe:true}));grp.add(core);
+let boost=0;window.__pulse=n=>{boost=1;lines.material.opacity=.35+n*.15};
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(host);size();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const tick=t=>{grp.rotation.y+=reduce?0:.0018+boost*.02;boost*=.94;grp.rotation.x+=(my*.4-grp.rotation.x)*.04;grp.position.x+=(mx*.6-grp.position.x)*.04;core.rotation.y-=.01;core.scale.setScalar(1+boost*.4);r.render(s,cam);if(!reduce)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+["Superheroes","Chaat","Mountains","Arijit Singh","Night owl","Board games"].forEach((t,i)=>{const e=document.createElement('span');e.className='tagfloat';e.textContent=t;e.style.left=(8+((i*37)%78))+'%';e.style.top=(10+((i*29)%76))+'%';e.style.animationDelay=(i*.9)+'s';host.appendChild(e)});
+}
+</script>
+</body>
+</html>

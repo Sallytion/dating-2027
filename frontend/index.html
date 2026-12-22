@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dating 2027, being built</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101112;color:#f2f1ed;font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:64px 24px}
+h1{font:700 clamp(40px,7vw,72px)/1 "Space Grotesk";letter-spacing:-.03em;margin:0 0 16px}
+p{color:#a3a29c;font-size:18px;max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:40px 0}
+a.card{display:block;padding:24px;border:1px solid #2c2e31;border-radius:20px;background:#1a1b1d;color:#f2f1ed;text-decoration:none;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:#4d6bff;transform:translateY(-3px)}
+a.card b{display:block;font:500 24px "Space Grotesk";margin-bottom:6px}
+a.card span{color:#a3a29c;font-size:15px}
+#log{border-top:1px solid #2c2e31;padding-top:24px;font-size:15px;color:#a3a29c}
+#log li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Dating 2027 is being built.</h1>
+<p>This page updates as the work goes. Pick a design direction below to see it live. Everything here uses sample data.</p>
+<div class="grid">
+<a class="card" href="designs/orbit/"><b>Orbit</b><span>Dark, one blue, 3D constellation</span></a>
+<a class="card" href="designs/paper/"><b>Paper</b><span>White editorial, serif, 3D ink rings</span></a>
+<a class="card" href="designs/bauhaus/"><b>Bauhaus</b><span>Yellow, black and white, 3D shapes</span></a>
+</div>
+<div id="log"><b style="color:#f2f1ed">Build log</b><ul id="items"></ul></div>
+</main>
+<script>
+fetch('build-log.json?'+Date.now()).then(r=>r.json()).then(l=>{document.getElementById('items').innerHTML=l.map(x=>`<li>${x.at}: ${x.what.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</li>`).join('')}).catch(()=>{});
+</script>
+</body>
+</html>
