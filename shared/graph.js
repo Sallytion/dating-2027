@@ -89,6 +89,25 @@ export const TAGS = {
   fandom: { label: 'Fan energy', parents: [] },
   japan: { label: 'Japanese culture', parents: [] },
   night_owl: { label: 'Night owl', parents: [] },
+  kdrama: { label: 'K-dramas', parents: ['screen', 'romance'] },
+  sitcoms: { label: 'Sitcoms', parents: ['comedy'] },
+  south_cinema: { label: 'South Indian cinema', parents: ['screen', 'action'] },
+  epic: { label: 'Big epic stories', parents: ['screen'] },
+  feelgood: { label: 'Feel-good stories', parents: ['wholesome'] },
+  friendship: { label: 'Friendship stories', parents: ['wholesome', 'roadtrips'] },
+  history: { label: 'History', parents: ['curiosity'] },
+  dogs: { label: 'Dog person', parents: ['pets'] },
+  cats: { label: 'Cat person', parents: ['pets'] },
+  pets: { label: 'Pets', parents: ['wholesome'] },
+  planner: { label: 'Planner', parents: [] },
+  spontaneous: { label: 'Spontaneous', parents: ['explorer'] },
+  dancing: { label: 'Dancing', parents: ['party'] },
+  family: { label: 'Family time', parents: ['homebody'] },
+  memes: { label: 'Memes', parents: ['humour'] },
+  standup: { label: 'Stand-up comedy', parents: ['humour', 'comedy'] },
+  sarcasm: { label: 'Dry sarcasm', parents: ['humour'] },
+  volunteering: { label: 'Giving back', parents: ['wholesome'] },
+  learning: { label: 'Always learning', parents: ['curiosity'] },
   early_bird: { label: 'Early bird', parents: [] },
 };
 
@@ -100,7 +119,7 @@ export const QUESTIONS = {
     prompt: 'Pick the worlds you get lost in.',
     hint: 'Choose two or three. We dig into each one.',
     options: [
-      { id: 'movies', label: 'Movies & shows', tags: { screen: 1 }, follow: ['movies'] },
+      { id: 'movies', label: 'Movies & shows', tags: { screen: 1 }, follow: ['movies', 'shows'] },
       { id: 'food', label: 'Food & cooking', tags: { food: 1 }, follow: ['food_mode'] },
       { id: 'music', label: 'Music', tags: { music: 1 }, follow: ['music'] },
       { id: 'sport', label: 'Sport & fitness', tags: { sports: 1 }, follow: ['sport'] },
@@ -118,14 +137,57 @@ export const QUESTIONS = {
     options: [
       { id: 'avengers', label: 'Avengers: Endgame', tags: { superheroes: 1, action: 0.5 }, follow: ['superhero_followup'] },
       { id: 'interstellar', label: 'Interstellar', tags: { space: 1, drama: 0.4 }, follow: ['scifi_followup'] },
-      { id: 'ddlj', label: 'Dilwale Dulhania Le Jayenge', tags: { bollywood: 1, romance: 0.8 } },
-      { id: 'yjhd', label: 'Yeh Jawaani Hai Deewani', tags: { bollywood: 0.8, romcom: 0.7, roadtrips: 0.5 } },
-      { id: 'spirited', label: 'Spirited Away', tags: { anime: 1, animation: 0.6 } },
+      { id: 'inception', label: 'Inception', tags: { scifi: 0.8, puzzles: 0.7 }, follow: ['scifi_followup'] },
+      { id: 'ddlj', label: 'Dilwale Dulhania Le Jayenge', tags: { bollywood: 1, romance: 0.8 }, follow: ['romance_followup'] },
+      { id: 'yjhd', label: 'Yeh Jawaani Hai Deewani', tags: { bollywood: 0.8, romcom: 0.7, roadtrips: 0.5 }, follow: ['romance_followup'] },
+      { id: 'znmd', label: 'Zindagi Na Milegi Dobara', tags: { friendship: 1, roadtrips: 0.6, bollywood: 0.5 } },
+      { id: 'three_idiots', label: '3 Idiots', tags: { bollywood: 0.7, comedy: 0.8, wholesome: 0.5 } },
+      { id: 'rrr', label: 'RRR', tags: { south_cinema: 1, epic: 0.8 } },
+      { id: 'baahubali', label: 'Baahubali', tags: { south_cinema: 0.9, epic: 1, fantasy: 0.4 } },
+      { id: 'spirited', label: 'Spirited Away', tags: { anime: 1, animation: 0.6 }, follow: ['anime_followup'] },
+      { id: 'your_name', label: 'Your Name', tags: { anime: 0.9, romance: 0.6 }, follow: ['anime_followup'] },
       { id: 'knives', label: 'Knives Out', tags: { thriller: 1, comedy: 0.4 } },
       { id: 'conjuring', label: 'The Conjuring', tags: { horror: 1 } },
-      { id: 'lotr', label: 'The Lord of the Rings', tags: { fantasy: 1, books: 0.4 } },
+      { id: 'lotr', label: 'The Lord of the Rings', tags: { fantasy: 1, epic: 0.6, books: 0.4 } },
+      { id: 'harry_potter', label: 'Harry Potter', tags: { fantasy: 0.9, wholesome: 0.4, books: 0.4 } },
+      { id: 'oppenheimer', label: 'Oppenheimer', tags: { history: 1, drama: 0.7 } },
+      { id: 'barbie', label: 'Barbie', tags: { comedy: 0.7, artsy: 0.4 } },
+      { id: 'titanic', label: 'Titanic', tags: { romance: 1, epic: 0.5 }, follow: ['romance_followup'] },
+    ],
+  },
+  shows: {
+    kind: 'multi', min: 1, max: 2,
+    prompt: 'And for a show night, which one?',
+    hint: 'One or two.',
+    options: [
+      { id: 'friends', label: 'Friends', tags: { sitcoms: 1, friendship: 0.5 } },
+      { id: 'office', label: 'The Office', tags: { sitcoms: 1, sarcasm: 0.6 } },
+      { id: 'breaking_bad', label: 'Breaking Bad', tags: { crime: 1, drama: 0.6 } },
       { id: 'money_heist', label: 'Money Heist', tags: { heist: 1 } },
-      { id: 'three_idiots', label: '3 Idiots', tags: { bollywood: 0.7, comedy: 0.8, wholesome: 0.5 } },
+      { id: 'panchayat', label: 'Panchayat', tags: { comedy: 0.7, wholesome: 0.8 } },
+      { id: 'kota_factory', label: 'Kota Factory', tags: { drama: 0.6, learning: 0.6 } },
+      { id: 'squid_game', label: 'Squid Game', tags: { thriller: 0.9, competitive: 0.4 } },
+      { id: 'cloy', label: 'Crash Landing on You', tags: { kdrama: 1 } },
+      { id: 'stranger_things', label: 'Stranger Things', tags: { scifi: 0.6, horror: 0.4, friendship: 0.5 } },
+      { id: 'got', label: 'Game of Thrones', tags: { fantasy: 0.9, epic: 0.8 } },
+    ],
+  },
+  romance_followup: {
+    kind: 'single', style: 'versus',
+    prompt: 'A love story, then. Which kind gets you?',
+    options: [
+      { id: 'slow_burn', label: 'Slow burn, years in the making', tags: { romance: 0.6, deep_talks: 0.6 } },
+      { id: 'funny', label: 'Funny and chaotic', tags: { romcom: 0.9, humour: 0.4 } },
+      { id: 'grand', label: 'Grand gestures in the rain', tags: { romance: 0.8, bollywood: 0.4 } },
+    ],
+  },
+  anime_followup: {
+    kind: 'single', style: 'versus',
+    prompt: 'Anime fan. Pick your next watch.',
+    options: [
+      { id: 'one_piece', label: 'One Piece', tags: { anime: 0.6, friendship: 0.6, explorer: 0.3 } },
+      { id: 'death_note', label: 'Death Note', tags: { anime: 0.6, thriller: 0.7 } },
+      { id: 'ghibli', label: 'Anything Ghibli', tags: { anime: 0.6, wholesome: 0.7, artsy: 0.4 } },
     ],
   },
   superhero_followup: {
@@ -141,7 +203,7 @@ export const QUESTIONS = {
     kind: 'single', style: 'versus',
     prompt: 'Space stories, then. Pick your next one.',
     options: [
-      { id: 'dune', label: 'Dune', tags: { scifi: 0.8, fantasy: 0.4 } },
+      { id: 'dune', label: 'Dune', tags: { scifi: 0.8, fantasy: 0.4, epic: 0.5 } },
       { id: 'martian', label: 'The Martian', tags: { space: 0.7, humour: 0.5, tech: 0.4 } },
       { id: 'cosmos', label: 'A space documentary', tags: { documentary: 1, space: 0.6 } },
     ],
@@ -250,6 +312,84 @@ export const QUESTIONS = {
     ],
   },
 
+  // Questions anyone may get, used to bring everyone to the same total.
+  sunday: {
+    kind: 'single',
+    prompt: 'A perfect Sunday looks like…',
+    options: [
+      { id: 'brunch', label: 'Brunch with friends', tags: { cafe: 0.6, party: 0.3, friendship: 0.4 } },
+      { id: 'walk', label: 'A long walk somewhere green', tags: { outdoors: 0.8, slow_days: 0.5 } },
+      { id: 'family', label: 'Lunch with family', tags: { family: 1 } },
+      { id: 'project', label: 'Working on a side project', tags: { tech: 0.4, artsy: 0.4, learning: 0.6 } },
+      { id: 'explore', label: 'Exploring a new part of town', tags: { explorer: 0.8, street_food: 0.3 } },
+      { id: 'sleep', label: 'Sleeping in, no plans', tags: { homebody: 0.8, slow_days: 0.6 } },
+    ],
+  },
+  first_date: {
+    kind: 'single', style: 'versus',
+    prompt: 'Pick a first date.',
+    options: [
+      { id: 'coffee', label: 'Coffee and a long talk', tags: { cafe: 0.6, deep_talks: 0.7 } },
+      { id: 'street', label: 'A street food walk', tags: { street_food: 0.9, explorer: 0.3 } },
+      { id: 'boardcafe', label: 'A board game café', tags: { board_games: 0.9, competitive: 0.3 } },
+      { id: 'gig', label: 'A live gig', tags: { live_music: 1 } },
+      { id: 'drive', label: 'A sunset drive', tags: { roadtrips: 0.8, romance: 0.3 } },
+      { id: 'cook', label: 'Cooking together', tags: { cooking: 0.8, homebody: 0.3 } },
+    ],
+  },
+  laugh: {
+    kind: 'single',
+    prompt: 'What makes you laugh the hardest?',
+    options: [
+      { id: 'memes', label: 'Memes at 1 AM', tags: { memes: 1, night_owl: 0.3 } },
+      { id: 'standup', label: 'Stand-up specials', tags: { standup: 1 } },
+      { id: 'sarcasm', label: 'Dry sarcasm', tags: { sarcasm: 1 } },
+      { id: 'puns', label: 'Terrible puns', tags: { humour: 0.8, wholesome: 0.3 } },
+      { id: 'friends', label: 'My friends being idiots', tags: { friendship: 0.8, humour: 0.4 } },
+    ],
+  },
+  pets: {
+    kind: 'single', style: 'versus',
+    prompt: 'Dogs, cats or neither?',
+    options: [
+      { id: 'dogs', label: 'Dogs, obviously', tags: { dogs: 1 } },
+      { id: 'cats', label: 'Cats, obviously', tags: { cats: 1 } },
+      { id: 'both', label: 'Both, all of them', tags: { pets: 1 } },
+      { id: 'neither', label: 'Neither, thanks', tags: {} },
+    ],
+  },
+  trip_style: {
+    kind: 'single', style: 'versus',
+    prompt: 'On a trip, you are the one who…',
+    options: [
+      { id: 'plans', label: 'Has a spreadsheet', tags: { planner: 1 } },
+      { id: 'wings', label: 'Wings it', tags: { spontaneous: 1 } },
+      { id: 'food', label: 'Finds the best food', tags: { street_food: 0.6, food: 0.5 } },
+      { id: 'photos', label: 'Takes all the photos', tags: { photography: 0.9 } },
+    ],
+  },
+  party_role: {
+    kind: 'single', style: 'versus',
+    prompt: 'At a party, where are you?',
+    options: [
+      { id: 'dance', label: 'On the dance floor', tags: { dancing: 1 } },
+      { id: 'corner', label: 'Deep talk in a corner', tags: { deep_talks: 1 } },
+      { id: 'kitchen', label: 'In the kitchen, near the snacks', tags: { food: 0.6, humour: 0.3 } },
+      { id: 'dog', label: 'With the host\'s dog', tags: { dogs: 0.6, homebody: 0.4 } },
+    ],
+  },
+  give_time: {
+    kind: 'single',
+    prompt: 'If you had a free month, you would…',
+    options: [
+      { id: 'travel', label: 'Travel somewhere far', tags: { explorer: 1 } },
+      { id: 'learn', label: 'Learn something new', tags: { learning: 1 } },
+      { id: 'volunteer', label: 'Volunteer somewhere', tags: { volunteering: 1 } },
+      { id: 'build', label: 'Build or make something', tags: { artsy: 0.6, tech: 0.6 } },
+      { id: 'rest', label: 'Rest, properly', tags: { slow_days: 1 } },
+    ],
+  },
+
   // A rhythm question everyone sees last.
   rhythm: {
     kind: 'single', style: 'versus',
@@ -264,4 +404,6 @@ export const QUESTIONS = {
 };
 
 export const FIRST_QUESTION = 'worlds';
+export const CORE_QUESTIONS = ['first_date', 'sunday', 'laugh', 'pets', 'trip_style', 'party_role', 'give_time'];
+export const TOTAL_QUESTIONS = 10;
 export const LAST_QUESTION = 'rhythm';

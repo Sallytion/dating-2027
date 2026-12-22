@@ -26,7 +26,7 @@ The server keeps under-18 sign-ups switched off (`UNDER18_POOL` unset) until the
 - `frontend/designs/`: the three design directions
 
 ## How the questions branch
-Each option carries weighted tags and can unlock follow-up questions. Picking "Movies" asks which films; picking Avengers asks "Superman, The Dark Knight or Spider-Verse?". Picking "Food" asks where you are on a Friday night, and "cooking" then asks what you cook to impress. Tags flow up a hierarchy (Superman lifts superheroes, which lifts action and comics), so about seven taps produce a profile of 30 to 60 weighted interests.
+Each option carries weighted tags and can unlock follow-up questions. Picking "Movies" asks which films; picking Avengers asks "Superman, The Dark Knight or Spider-Verse?". Picking "Food" asks where you are on a Friday night, and "cooking" then asks what you cook to impress. Tags flow up a hierarchy (Superman lifts superheroes, which lifts action and comics), so ten answers produce a profile of about 15 to 35 weighted interests. Everyone answers exactly ten: the follow-ups their answers unlock, then shared questions (first date, a perfect Sunday, what makes you laugh, pets, travel style, parties, a free month) to make up the count, then a last rhythm question.
 
 ## How matching works
 Match day pairs everyone once. Inside each pool, every allowed pair is scored (cosine similarity of the interest profiles, plus a bonus for the exact same picks), then the best pairs are taken greedily so each person gets at most one match, with the shared interests shown as the reason.

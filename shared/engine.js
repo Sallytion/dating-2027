@@ -2,12 +2,12 @@
 // Pure JavaScript with no dependencies, so the server and the browser demo
 // run exactly the same logic.
 
-import { TAGS, QUESTIONS, FIRST_QUESTION, LAST_QUESTION } from './graph.js';
+import { TAGS, QUESTIONS, FIRST_QUESTION, LAST_QUESTION, CORE_QUESTIONS, TOTAL_QUESTIONS } from './graph.js';
 import { kmBetween, distanceOk, roughDistance, DISTANCE_PREFS, knownPlace } from './places.js';
 
 export { kmBetween, roughDistance, DISTANCE_PREFS, knownPlace };
 
-export { TAGS, QUESTIONS };
+export { TAGS, QUESTIONS, TOTAL_QUESTIONS };
 
 export const MIN_AGE = 16;
 export const ADULT_AGE = 18;
@@ -39,21 +39,31 @@ export function poolFor(age) {
 /**
  * Work out the next question from the answers so far.
  * answers: { [questionId]: string[] } (option ids)
+ * Order: the "worlds" question, then the follow-ups each answer unlocks,
+ * then shared questions until everyone has answered TOTAL_QUESTIONS - 1,
+ * then the rhythm question last. Everyone answers exactly TOTAL_QUESTIONS.
  * Returns { id, ...question } or null when done.
  */
 export function nextQuestion(answers = {}) {
   const queue = [FIRST_QUESTION];
   const seen = new Set();
+  let asked = 0;
   while (queue.length) {
     const id = queue.shift();
     if (seen.has(id) || !QUESTIONS[id]) continue;
     seen.add(id);
     const picked = answers[id];
     if (!picked || !picked.length) return { id, ...QUESTIONS[id] };
+    asked++;
     for (const optId of picked) {
       const opt = QUESTIONS[id].options.find((o) => o.id === optId);
       if (opt?.follow) queue.push(...opt.follow);
     }
+  }
+  for (const id of CORE_QUESTIONS) {
+    if (asked >= TOTAL_QUESTIONS - 1) break;
+    if (!answers[id]?.length) return { id, ...QUESTIONS[id] };
+    asked++;
   }
   if (!answers[LAST_QUESTION]?.length) return { id: LAST_QUESTION, ...QUESTIONS[LAST_QUESTION] };
   return null;
@@ -61,32 +71,23 @@ export function nextQuestion(answers = {}) {
 
 /** Check answers against the graph. Returns a list of problems (empty = fine). */
 export function validateAnswers(answers) {
+  if (!answers || typeof answers !== 'object' || Array.isArray(answers)) return ['answers missing'];
   const problems = [];
-  if (!answers || typeof answers !== 'object') return ['answers missing'];
-  for (const [qid, picked] of Object.entries(answers)) {
-    const q = QUESTIONS[qid];
-    if (!q) { problems.push(`unknown question ${qid}`); continue; }
-    if (!Array.isArray(picked)) { problems.push(`${qid} must be a list`); continue; }
+  // replay the flow with these answers: every answer must be one the flow asked
+  const asked = {};
+  for (let i = 0; i < 40; i++) {
+    const q = nextQuestion(asked);
+    if (!q) break;
+    const picked = answers[q.id];
+    if (!Array.isArray(picked) || !picked.length) { problems.push('flow not finished'); return problems; }
     const max = q.kind === 'multi' ? q.max : 1;
     const min = q.kind === 'multi' ? q.min : 1;
-    if (picked.length < min || picked.length > max) problems.push(`${qid} needs ${min}-${max} picks`);
-    for (const p of picked) if (!q.options.some((o) => o.id === p)) problems.push(`${qid} has unknown option ${p}`);
+    if (picked.length < min || picked.length > max) problems.push(`${q.id} needs ${min}-${max} picks`);
+    if (new Set(picked).size !== picked.length) problems.push(`${q.id} repeats a pick`);
+    for (const p of picked) if (!q.options.some((o) => o.id === p)) problems.push(`${q.id} has unknown option ${p}`);
+    asked[q.id] = picked;
   }
-  // only questions the flow actually reached may be answered
-  const reached = new Set();
-  const queue = [FIRST_QUESTION];
-  while (queue.length) {
-    const id = queue.shift();
-    if (reached.has(id)) continue;
-    reached.add(id);
-    for (const p of answers[id] || []) {
-      const opt = QUESTIONS[id]?.options.find((o) => o.id === p);
-      if (opt?.follow) queue.push(...opt.follow);
-    }
-  }
-  reached.add(LAST_QUESTION);
-  for (const qid of Object.keys(answers)) if (!reached.has(qid)) problems.push(`${qid} was not asked`);
-  if (nextQuestion(answers)) problems.push('flow not finished');
+  for (const qid of Object.keys(answers)) if (!(qid in asked)) problems.push(`${qid} was not asked`);
   return problems;
 }
 

@@ -4,7 +4,9 @@
 import { API_BASE } from './config.js';
 import { nextQuestion, validateAnswers, inferProfile, suggestionsFor, runMatching, ageOn, poolFor, POOLS, MIN_AGE, kmBetween, roughDistance } from '../shared/engine.js';
 
-const live = !!API_BASE;
+// ?demo on the address runs the in-browser preview even when a server is set.
+const forceDemo = new URLSearchParams(location.search).has('demo');
+const live = !!API_BASE && !forceDemo;
 export const mode = live ? 'live' : 'demo';
 
 async function api(path, body, token) {

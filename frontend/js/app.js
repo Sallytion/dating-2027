@@ -1,5 +1,5 @@
 import * as client from './client.js';
-import { inferProfile, ageOn, poolFor, POOLS, MIN_AGE, DISTANCE_PREFS } from '../shared/engine.js';
+import { inferProfile, ageOn, poolFor, POOLS, MIN_AGE, DISTANCE_PREFS, TOTAL_QUESTIONS } from '../shared/engine.js';
 import { PLACES } from '../shared/places.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,7 +17,7 @@ $('close').addEventListener('click', close);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && flowEl.classList.contains('open') && !$('reportBox').open) close(); });
 
 function drawMeter() {
-  const n = Math.max(7, S.order.length + 1);
+  const n = TOTAL_QUESTIONS;
   meter.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < S.order.length ? 'on' : ''}"></i>`).join('');
 }
 
@@ -62,7 +62,7 @@ function drawQuestion(fresh) {
   nextBtn.disabled = S.picked.size < min;
   nextBtn.textContent = 'Next';
   backBtn.disabled = !S.order.length;
-  count.textContent = `Question ${S.order.length + 1}`;
+  count.textContent = `Question ${S.order.length + 1} of ${TOTAL_QUESTIONS}`;
 }
 
 nextBtn.addEventListener('click', () => {

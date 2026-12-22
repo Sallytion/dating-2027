@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kmBetween, roughDistance, ageOn, poolFor, POOLS, nextQuestion, validateAnswers, inferProfile, canMatch, runMatching, suggestionsFor } from '../../shared/engine.js';
+import { QUESTIONS, kmBetween, roughDistance, ageOn, poolFor, POOLS, nextQuestion, validateAnswers, inferProfile, canMatch, runMatching, suggestionsFor } from '../../shared/engine.js';
 import { rng, randomPerson } from '../tools/random-people.js';
 
 const ON = new Date(Date.UTC(2027, 1, 14));
@@ -65,14 +65,19 @@ test('Avengers branches to the superhero follow-up; cooking branches to a signat
   const ans = { worlds: ['movies', 'food'] };
   assert.equal(nextQuestion(ans).id, 'movies');
   ans.movies = ['avengers'];
+  assert.equal(nextQuestion(ans).id, 'shows');
+  ans.shows = ['friends'];
   assert.equal(nextQuestion(ans).id, 'food_mode');
   ans.food_mode = ['cook'];
   assert.equal(nextQuestion(ans).id, 'superhero_followup');
   ans.superhero_followup = ['superman'];
   assert.equal(nextQuestion(ans).id, 'signature_dish');
   ans.signature_dish = ['biryani'];
+  // 6 answered so far; shared questions fill up to 9, then rhythm makes 10
+  for (const id of ['first_date', 'sunday', 'laugh']) { assert.equal(nextQuestion(ans).id, id); ans[id] = [QUESTIONS[id].options[0].id]; }
   assert.equal(nextQuestion(ans).id, 'rhythm');
   ans.rhythm = ['night'];
+  assert.equal(Object.keys(ans).length, 10);
   assert.equal(nextQuestion(ans), null);
   assert.deepEqual(validateAnswers(ans), []);
   const p = inferProfile(ans);
@@ -81,7 +86,7 @@ test('Avengers branches to the superhero follow-up; cooking branches to a signat
 });
 
 test('answers to questions that were never asked are rejected', () => {
-  const bad = { worlds: ['music', 'games'], music: ['divine'], games: ['cozy'], signature_dish: ['cake'], rhythm: ['night'] };
+  const bad = { worlds: ['music', 'games'], music: ['divine'], games: ['cozy'], first_date: ['coffee'], sunday: ['brunch'], laugh: ['memes'], pets: ['dogs'], trip_style: ['plans'], party_role: ['dance'], give_time: ['rest'], signature_dish: ['cake'], rhythm: ['night'] };
   assert.ok(validateAnswers(bad).some((p) => p.includes('signature_dish was not asked')));
 });
 
@@ -122,4 +127,19 @@ test('distance: both people\'s choices must fit, unknown places only match "anyw
 test('rough distance never names a place', () => {
   for (const km of [0, 12, 80, 240, 950, 2100]) assert.match(roughDistance(km), /^(Same city|Under 100 km away|About \d+ km away|Long distance)$/);
   assert.equal(roughDistance(null), null);
+});
+
+test('everyone answers exactly 10 questions, whatever they pick', async () => {
+  const { rng, randomAnswers } = await import('../tools/random-people.js');
+  for (let seed = 1; seed <= 300; seed++) {
+    const a = randomAnswers(rng(seed));
+    assert.equal(Object.keys(a).length, 10, JSON.stringify(a));
+    assert.deepEqual(validateAnswers(a), []);
+  }
+});
+
+test('an extra answer beyond the flow is rejected', () => {
+  const ans = { worlds: ['music', 'games'], music: ['divine'], games: ['cozy'], first_date: ['coffee'], sunday: ['brunch'], laugh: ['memes'], pets: ['dogs'], trip_style: ['plans'], party_role: ['dance'], rhythm: ['night'] };
+  assert.deepEqual(validateAnswers(ans), []);
+  assert.ok(validateAnswers({ ...ans, give_time: ['rest'] }).some((p) => p.includes('give_time was not asked')));
 });
