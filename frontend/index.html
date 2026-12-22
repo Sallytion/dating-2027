@@ -3,36 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dating 2027, being built</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101112;color:#f2f1ed;font:16px/1.55 Inter,system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:64px 24px}
-h1{font:700 clamp(40px,7vw,72px)/1 "Space Grotesk";letter-spacing:-.03em;margin:0 0 16px}
-p{color:#a3a29c;font-size:18px;max-width:34em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:40px 0}
-a.card{display:block;padding:24px;border:1px solid #2c2e31;border-radius:20px;background:#1a1b1d;color:#f2f1ed;text-decoration:none;transition:border-color .2s,transform .2s}
-a.card:hover{border-color:#4d6bff;transform:translateY(-3px)}
-a.card b{display:block;font:500 24px "Space Grotesk";margin-bottom:6px}
-a.card span{color:#a3a29c;font-size:15px}
-#log{border-top:1px solid #2c2e31;padding-top:24px;font-size:15px;color:#a3a29c}
-#log li{margin:6px 0}
-</style>
+<title>Dating 2027</title>
+<meta name="claude:search" content="Dating 2027, a one-time matchmaking site. A dark page with a turning 3D constellation of interests; you answer about seven branching questions, set the age gap you are fine with, and on match day get one match with the shared interests that explain it. This preview runs on sample adults.">
+<meta name="description" content="Seven taps, one match. A one-time matchmaking round built on what you actually love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<main>
-<h1>Dating 2027 is being built.</h1>
-<p>This page updates as the work goes. Pick a design direction below to see it live. Everything here uses sample data.</p>
-<div class="grid">
-<a class="card" href="designs/orbit/"><b>Orbit</b><span>Dark, one blue, 3D constellation</span></a>
-<a class="card" href="designs/paper/"><b>Paper</b><span>White editorial, serif, 3D ink rings</span></a>
-<a class="card" href="designs/bauhaus/"><b>Bauhaus</b><span>Yellow, black and white, 3D shapes</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21Z"/></symbol></svg>
+
+<div class="wrap">
+<nav>
+<a class="logo" href="./">Dating<svg class="heart"><use href="#heart"/></svg>2027</a>
+<div class="links"><a href="#how">How it works</a><a href="#safety">Safety</a><a href="build.html">Build log</a></div>
+<button class="btn ghost small" type="button" data-start>Start</button>
+</nav>
+<div class="hero">
+<div>
+<h1>Seven taps. One person who actually gets you.</h1>
+<p>Answer a few quick questions. We follow each answer to a sharper one, map what you love, and on match day you get one match, not a feed.</p>
+<div class="row"><button class="btn" type="button" data-start>Start your map</button><a class="btn ghost" href="#how">How it works</a></div>
 </div>
-<div id="log"><b style="color:#f2f1ed">Build log</b><ul id="items"></ul></div>
-</main>
-<script>
-fetch('build-log.json?'+Date.now()).then(r=>r.json()).then(l=>{document.getElementById('items').innerHTML=l.map(x=>`<li>${x.at}: ${x.what.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</li>`).join('')}).catch(()=>{});
-</script>
+<div id="scene" aria-hidden="true">
+<svg class="cupid" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h104"/><path d="M100 2l10 5-10 5"/><path d="M4 7l-3-4M4 7l-3 4M10 7l-3-4M10 7l-3 4"/></svg>
+</div>
+</div>
+</div>
+
+<section id="how"><div class="wrap">
+<h2 class="sec-title">Fewer questions, better ones.</h2>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="22" r="4"/><circle cx="34" cy="10" r="4"/><circle cx="34" cy="34" r="4"/><path d="M14 20l16-8M14 24l16 8"/></svg><h3>Answers that branch</h3><p>Pick Avengers and we ask Superman or The Dark Knight. Say you cook and we ask what you cook to impress.</p></div>
+<div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="22" cy="22" r="16"/><circle cx="22" cy="22" r="8"/><circle cx="22" cy="22" r="1.5" fill="currentColor"/></svg><h3>Your map, worked out</h3><p>Seven taps turn into a map of 30 to 60 interests, from superheroes to street food to being a night owl.</p></div>
+<div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="15" cy="22" r="9"/><circle cx="29" cy="22" r="9"/></svg><h3>One match day</h3><p>Everyone is matched once, together. You get one person, the reasons, and a choice to say hello.</p></div>
+</div>
+</div></section>
+
+<section id="safety"><div class="wrap safety">
+<div><h2 class="sec-title" style="margin-bottom:16px">Built to be safe by default.</h2><p class="mute" style="font-size:18px;max-width:28em">You decide the age gap you are fine with, in both directions. Nobody sees your contact details unless you both say hello.</p></div>
+<ul>
+<li><b>Two separate pools</b>Anyone 16 or 17 is only ever matched with other 16 and 17 year olds. Adults never see them, and they never see adults.</li>
+<li><b>Nothing personal for under-18s</b>No photos, no city and no contact details on under-18 profiles.</li>
+<li><b>Block and report</b>One tap blocks someone. Reports go to a person who checks them.</li>
+</ul>
+</div></section>
+
+<div class="wrap"><footer><span>Dating 2027. This preview uses sample people.</span><a href="build.html">Build log</a></footer></div>
+
+<div id="flow" role="dialog" aria-modal="true" aria-label="Build your map">
+<div class="wrap">
+<div class="flow-top"><a class="logo" href="./">Dating<svg class="heart"><use href="#heart"/></svg>2027</a><div class="meter" id="meter" aria-hidden="true"></div><button class="btn ghost small" type="button" id="close">Close</button></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+</div>
+<div class="bar"><div class="wrap"><button class="btn ghost small" type="button" id="back">Back</button><span class="note" id="count"></span><button class="btn small" type="button" id="next" disabled>Next</button></div></div>
+</div>
+
+<dialog id="reportBox">
+<h3 style="font-size:22px">Report this person</h3>
+<p class="mute" style="margin:8px 0 0">Tell us what happened. We also block them for you.</p>
+<label for="reason" class="label" style="display:block;margin-top:14px">What happened</label>
+<textarea id="reason"></textarea>
+<div class="actions"><button class="btn small" type="button" id="sendReport">Send report</button><button class="btn ghost small" type="button" id="cancelReport">Cancel</button></div>
+</dialog>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@winkfold/avatars@2.5.0/dist/web/register.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
